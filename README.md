@@ -1,0 +1,29 @@
+# AI Agent Research Reports
+
+> 研究日期：2026-05-16
+> 研究方法：4 個 Opus 4.7 研究員各自獨立研究一個專案，再由 Opus Synthesizer 整合
+
+## 研究對象
+
+| Agent | GitHub | 語言 | Stars |
+|-------|--------|------|-------|
+| OpenAB | [openabdev/openab](https://github.com/openabdev/openab) | Rust | 467 |
+| NanoBot | [HKUDS/nanobot](https://github.com/HKUDS/nanobot) | Python | 42K |
+| NanoClaw | [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) | TypeScript | 29K |
+| Hermes Agent | [nousresearch/hermes-agent](https://github.com/nousresearch/hermes-agent) | Python | 152K |
+
+## 檔案說明
+
+- `ai-agent-comparison-v2.md` — **主報告**（4 份原始研究整合版）
+- `ai-agent-comparison-report.md` — 第一版報告（單一 agent 產出）
+- `research-openab.md` — OpenAB 個別研究報告
+- `research-nanobot.md` — NanoBot 個別研究報告
+- `research-nanoclaw.md` — NanoClaw 個別研究報告
+- `research-hermes.md` — Hermes Agent 個別研究報告
+
+## 快速結論
+
+- **Hermes Agent** — 功能最全，152K stars，自我成長能力，200+ LLM 提供者
+- **NanoBot** — 香港大學出品，輕量易用，中國平台全覆蓋（微信/飛書/QQ/釘釘）
+- **NanoClaw** — 容器安全隔離，iMessage 唯一支援，高 fork 率代表深度參與
+- **OpenAB** — Rust ACP 橋接器，連接 Discord/Slack 到 IDE Agent，K8s 原生部署
