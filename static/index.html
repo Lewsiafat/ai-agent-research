@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent 選型顧問｜OpenAB · NanoBot · NanoClaw · Hermes</title>
+<meta name="description" content="描述你想怎麼用 AI agent，根據研究文獻推薦最適合的開源 agent：OpenAB、NanoBot、NanoClaw、Hermes Agent。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Google Analytics (lewsi.ddns.net) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MY262NF6KZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MY262NF6KZ');
+</script>
+<script>
+  if (localStorage.getItem('agent-advisor-theme') === 'light') document.documentElement.classList.add('light');
+</script>
+<style>
+:root {
+  --bg: #1a1714;
+  --surface: #221e1a;
+  --ink: #ece4d8;
+  --ink-2: #b3a899;
+  --ink-3: #7d7366;
+  --line: #3a332c;
+  --accent: #d08a5c;
+  --accent-soft: rgba(208, 138, 92, 0.12);
+  --sage: #8fae7a;
+  --gold: #d4a24c;
+  --serif: 'Newsreader', 'Noto Serif TC', serif;
+  --sans: 'Noto Sans TC', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+html.light {
+  --bg: #f5efe4;
+  --surface: #fbf7f0;
+  --ink: #2a241d;
+  --ink-2: #5c5247;
+  --ink-3: #8a7f71;
+  --line: #ddd2c1;
+  --accent: #b0643a;
+  --accent-soft: rgba(176, 100, 58, 0.1);
+  --sage: #5d7d4a;
+  --gold: #a8792a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.75; font-size: 16px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+.brand { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.theme-btn { background: none; border: 1px solid var(--line); color: var(--ink-2); font-family: var(--mono); font-size: 12px; padding: 4px 12px; border-radius: 4px; cursor: pointer; }
+.hero { padding: 64px 0 32px; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 5vw, 46px); line-height: 1.2; margin: 12px 0 16px; letter-spacing: -0.01em; }
+h1 em { font-style: italic; color: var(--accent); }
+.lede { color: var(--ink-2); max-width: 60ch; }
+.agents { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.agents span { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line); padding: 2px 10px; border-radius: 3px; color: var(--ink-2); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 24px; }
+textarea { width: 100%; min-height: 130px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 14px; font: inherit; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--accent); }
+.examples { margin: 16px 0 0; }
+.examples .label { color: var(--ink-3); display: block; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: none; border: 1px solid var(--line); color: var(--ink-2); font: inherit; font-size: 14px; padding: 4px 12px; border-radius: 4px; cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+.actions { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; flex-wrap: wrap; }
+.count { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.submit { background: var(--accent); color: #1a1714; border: none; font: inherit; font-weight: 700; padding: 10px 24px; border-radius: 4px; cursor: pointer; }
+.submit:disabled { opacity: .5; cursor: wait; }
+.status { margin-top: 14px; font-size: 14px; color: var(--ink-2); min-height: 1.5em; }
+.status.error { color: #e07a6a; }
+section.result { padding: 40px 0 24px; }
+.result-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 24px; }
+.tag { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; border: 1px solid var(--gold); color: var(--gold); padding: 1px 8px; border-radius: 3px; }
+.scenario-echo { color: var(--ink-3); font-size: 14px; margin-bottom: 20px; border-left: 2px solid var(--line); padding-left: 12px; }
+.picks { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px; }
+.pick { border: 1px solid var(--line); border-radius: 6px; padding: 20px; background: var(--surface); }
+.pick.best { border-color: var(--accent); background: var(--accent-soft); }
+.pick .label { color: var(--ink-3); }
+.pick.best .label { color: var(--accent); }
+.pick h3 { font-family: var(--serif); font-weight: 600; font-size: 30px; margin-top: 4px; }
+.pick.second h3 { font-size: 22px; }
+.conf { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.summary { font-size: 17px; margin-bottom: 28px; }
+h4 { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 28px 0 10px; font-weight: 500; }
+ul.list { list-style: none; }
+ul.list li { padding: 8px 0 8px 20px; border-bottom: 1px dashed var(--line); position: relative; }
+ul.list li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+ul.list.warn li::before { content: '!'; color: var(--gold); font-family: var(--mono); }
+ul.list.ask li::before { content: '?'; color: var(--sage); font-family: var(--mono); }
+.scores { display: grid; gap: 10px; }
+.score { display: grid; grid-template-columns: 120px 110px 1fr; gap: 14px; align-items: center; font-size: 14px; }
+.score .name { font-weight: 700; }
+.bar { display: flex; gap: 3px; }
+.bar i { width: 18px; height: 8px; border: 1px solid var(--line); border-radius: 1px; }
+.bar i.on { background: var(--accent); border-color: var(--accent); }
+.score .note { color: var(--ink-2); }
+.cite { border-left: 2px solid var(--sage); padding: 6px 0 6px 14px; margin-bottom: 12px; }
+.cite q { font-family: var(--serif); font-style: italic; font-size: 16px; }
+.cite .src { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 48px; color: var(--ink-3); font-size: 13px; }
+footer a { color: var(--ink-2); }
+@media (max-width: 640px) {
+  .picks { grid-template-columns: 1fr; }
+  .score { grid-template-columns: 1fr 1fr; }
+  .score .note { grid-column: span 2; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">AI Agent 選型顧問</span>
+    <button class="theme-btn" id="themeBtn">淺色</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="label">根據研究文獻 · AI 輔助判斷</span>
+    <h1>告訴我你想怎麼用，<br>我幫你挑<em>那一個</em> agent</h1>
+    <p class="lede">描述你的使用情境：要接哪個通訊軟體、跑在哪裡、在意什麼。AI 會讀過四份個別研究和一份整合報告，推薦最適合的開源 agent，並附上文獻依據。</p>
+    <div class="agents"><span>OpenAB</span><span>NanoBot</span><span>NanoClaw</span><span>Hermes Agent</span></div>
+  </section>
+
+  <div class="card">
+    <textarea id="scenario" maxlength="1500" placeholder="例如：我想在 Discord 上讓團隊直接叫 Claude Code 改程式，最好能部署在公司的 K8s 上……"></textarea>
+    <div class="examples">
+      <span class="label">範例情境，點一下帶入</span>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="actions">
+      <span class="count" id="count">0 / 1500</span>
+      <button class="submit" id="submit">幫我推薦</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <section class="result" id="result"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    文獻：<a href="https://github.com/Lewsiafat/ai-agent-research" target="_blank" rel="noopener">Lewsiafat/ai-agent-research</a>（2026-05-16 研究）。推薦由 AI 根據文獻產生，專案發展很快，實際功能請以各專案官方文件為準。
+  </div>
+</footer>
+
+<script>
+const BASE = '/ai-agent-research';
+const EXAMPLES = [
+  '我想在 WhatsApp 上有一個私人助理，幫我記行程和提醒，但我很在意資料安全，不希望 agent 能亂碰我電腦上的檔案。',
+  '我們團隊用 Slack，想讓工程師在頻道裡直接叫 Claude Code 或 Codex 改程式，公司有自己的 Kubernetes 叢集。',
+  '我在中國的公司，同事都用飛書和釘釘，想做一個能回答內部問題的小助手，預算有限，只有一台小 VPS。',
+  '我不會寫程式，想要一個什麼都能做、越用越聰明的個人助理，可以語音對話，也能每天早上自動整理新聞給我。',
+  '我是研究生，想研究 agent 的架構，需要一個程式碼精簡、容易讀懂和修改的專案來做實驗。',
+];
+
+// 範例結果：頁面載入時展示用，非即時產生
+const SAMPLE = {
+  scenario: EXAMPLES[0],
+  best: 'NanoClaw', runner_up: 'Hermes Agent', confidence: '高',
+  summary: '你的兩個重點是 WhatsApp 和資料安全，NanoClaw 剛好兩個都對上：原生支援 WhatsApp，而且每個 agent 都跑在獨立的 container 裡，碰不到你主機上的其他檔案。',
+  reasons: [
+    '文獻的推薦矩陣把「WhatsApp 個人助手」的最佳選擇列為 NanoClaw，理由是 WhatsApp 原生支援加上 container 安全隔離。',
+    'OS 級的 container 隔離代表 agent 只能存取明確掛載進去的資料夾，符合「不要亂碰檔案」的需求。',
+    'Agent Vault 憑證管理讓 API key 不會直接暴露給 agent。',
+  ],
+  cautions: [
+    '需要先裝好 Docker 或 Apple Container，對完全不碰終端機的人有一點門檻。',
+    'NanoClaw 鼓勵 fork 後自己改，新功能多半要透過 skill 加上去，不像 Hermes 開箱就很全。',
+  ],
+  scores: [
+    { agent: 'NanoClaw', fit: 5, note: 'WhatsApp 原生支援加 container 隔離，正中需求' },
+    { agent: 'Hermes Agent', fit: 4, note: '功能最全，也支援 WhatsApp，但隔離不是它的主打' },
+    { agent: 'NanoBot', fit: 3, note: '輕量好裝，但強項是中國通訊平台' },
+    { agent: 'OpenAB', fit: 1, note: '定位是把 coding CLI 接到 Discord/Slack，不適合個人助理' },
+  ],
+  citations: [
+    { source: 'ai-agent-comparison-v2.md', quote: 'WhatsApp 原生支援 + container 安全隔離' },
+    { source: 'ai-agent-comparison-v2.md', quote: '以 container 隔離為核心的安全至上 agent，鼓勵 fork 自訂' },
+  ],
+  clarifying_questions: [],
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+EXAMPLES.forEach(text => {
+  const b = document.createElement('button');
+  b.className = 'chip';
+  b.textContent = text.length > 28 ? text.slice(0, 28) + '…' : text;
+  b.title = text;
+  b.onclick = () => { $('scenario').value = text; updateCount(); $('scenario').focus(); };
+  $('chips').appendChild(b);
+});
+
+function updateCount() { $('count').textContent = `${$('scenario').value.length} / 1500`; }
+$('scenario').addEventListener('input', updateCount);
+
+function render(r, scenario, isSample) {
+  const bars = n => `<span class="bar">${[1,2,3,4,5].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+  const list = (items, cls) => `<ul class="list ${cls || ''}">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const scores = [...r.scores].sort((a, b) => b.fit - a.fit);
+  $('result').innerHTML = `
+    <div class="result-head">
+      <span class="label">${isSample ? '範例結果' : '推薦結果'}</span>
+      ${isSample ? '<span class="tag">SAMPLE · 先看看長什麼樣子</span>' : ''}
+    </div>
+    <p class="scenario-echo">${esc(scenario)}</p>
+    <div class="picks">
+      <div class="pick best"><span class="label">最佳選擇</span><h3>${esc(r.best)}</h3><div class="conf">信心程度：${esc(r.confidence)}</div></div>
+      <div class="pick second"><span class="label">第二選擇</span><h3>${esc(r.runner_up)}</h3></div>
+    </div>
+    <p class="summary">${esc(r.summary)}</p>
+    <h4>為什麼</h4>${list(r.reasons)}
+    ${r.cautions.length ? `<h4>要注意</h4>${list(r.cautions, 'warn')}` : ''}
+    ${r.clarifying_questions.length ? `<h4>補充這些資訊，結論可能會變</h4>${list(r.clarifying_questions, 'ask')}` : ''}
+    <h4>四個 agent 的適配度</h4>
+    <div class="scores">${scores.map(s => `<div class="score"><span class="name">${esc(s.agent)}</span>${bars(s.fit)}<span class="note">${esc(s.note)}</span></div>`).join('')}</div>
+    <h4>文獻依據</h4>
+    ${r.citations.map(c => `<div class="cite"><q>${esc(c.quote)}</q><span class="src">${esc(c.source)}</span></div>`).join('')}
+  `;
+}
+
+async function submit() {
+  const scenario = $('scenario').value.trim();
+  if (!scenario) { $('status').textContent = '先描述一下你的使用情境。'; return; }
+  $('submit').disabled = true;
+  $('status').className = 'status';
+  $('status').textContent = 'AI 正在讀文獻、比較四個 agent，大約需要 20–60 秒……';
+  try {
+    const res = await fetch(`${BASE}/api/recommend`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenario }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || '發生錯誤');
+    render(data, scenario, false);
+    $('status').textContent = '';
+    $('result').scrollIntoView({ behavior: 'smooth' });
+    if (window.gtag) gtag('event', 'recommend', { best: data.best });
+  } catch (e) {
+    $('status').className = 'status error';
+    $('status').textContent = e.message;
+  } finally {
+    $('submit').disabled = false;
+  }
+}
+$('submit').onclick = submit;
+
+$('themeBtn').onclick = () => {
+  const light = document.documentElement.classList.toggle('light');
+  localStorage.setItem('agent-advisor-theme', light ? 'light' : 'dark');
+  $('themeBtn').textContent = light ? '深色' : '淺色';
+};
+if (document.documentElement.classList.contains('light')) $('themeBtn').textContent = '深色';
+
+render(SAMPLE, SAMPLE.scenario, true);
+</script>
+</body>
+</html>

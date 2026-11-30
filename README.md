@@ -27,3 +27,10 @@
 - **NanoBot** — 香港大學出品，輕量易用，中國平台全覆蓋（微信/飛書/QQ/釘釘）
 - **NanoClaw** — 容器安全隔離，iMessage 唯一支援，高 fork 率代表深度參與
 - **OpenAB** — Rust ACP 橋接器，連接 Discord/Slack 到 IDE Agent，K8s 原生部署
+
+## AI 選型顧問
+
+把這些報告變成互動工具：輸入你的使用情境，AI 根據上述文獻推薦最適合的 agent，附適配度評分與原文引用。
+
+- 線上版：https://lewsi.ddns.net/ai-agent-research/
+- 本機：`uv venv && uv pip install -r requirements.txt && ANTHROPIC_API_KEY=... .venv/bin/uvicorn main:app --port 10042`
