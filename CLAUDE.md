@@ -1,6 +1,6 @@
 # ai-agent-research
 
-研究報告 repo + AI 選型顧問：使用者輸入使用情境，Claude 根據報告推薦 OpenAB / NanoBot / NanoClaw / Hermes Agent 其中一個。
+研究報告 repo + AI 選型顧問：使用者輸入使用情境，Claude 根據報告推薦 OpenAB / NanoBot / NanoClaw / Hermes Agent / LangChain / LangChain + LangGraph 其中一個。
 
 ## 開發
 
@@ -14,7 +14,7 @@ ANTHROPIC_API_KEY=... .venv/bin/uvicorn main:app --port 10042
 
 - `main.py` — FastAPI。啟動時把 v2 主報告 + 4 份個別研究塞進 system prompt（prompt caching），`/api/recommend` 用 `messages.parse` 回傳結構化 `Recommendation`
 - `static/index.html` — 單檔前端（warm editorial、深色預設），內含範例情境與一份預先寫好的範例結果
-- `*.md` — 研究文獻本體；`ai-agent-comparison-report.md`（v1）不送進 prompt
+- `*.md` — 研究文獻本體（`research-langchain*.md` 為 2026-12-01 補充，其餘 2026-05-16）；新增選項時要同步改 `DOC_FILES`、`AgentName`、前端 SAMPLE.scores；`ai-agent-comparison-report.md`（v1）不送進 prompt
 
 ## 環境變數（VPS `.env`）
 

@@ -11,6 +11,10 @@
 | NanoBot | [HKUDS/nanobot](https://github.com/HKUDS/nanobot) | Python | 42K |
 | NanoClaw | [nanocoai/nanoclaw](https://github.com/nanocoai/nanoclaw) | TypeScript | 29K |
 | Hermes Agent | [nousresearch/hermes-agent](https://github.com/nousresearch/hermes-agent) | Python | 152K |
+| LangChain（框架） | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | Python | 150K |
+| LangGraph（框架） | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Python | 46K |
+
+> LangChain / LangGraph 於 2026-12-01 補充研究，屬於開發框架而非開箱即用的 agent。
 
 ## 檔案說明
 
@@ -20,6 +24,8 @@
 - `research-nanobot.md` — NanoBot 個別研究報告
 - `research-nanoclaw.md` — NanoClaw 個別研究報告
 - `research-hermes.md` — Hermes Agent 個別研究報告
+- `research-langchain.md` — LangChain 研究報告
+- `research-langchain-langgraph.md` — LangChain + LangGraph 組合研究報告
 
 ## 快速結論
 
@@ -27,6 +33,8 @@
 - **NanoBot** — 香港大學出品，輕量易用，中國平台全覆蓋（微信/飛書/QQ/釘釘）
 - **NanoClaw** — 容器安全隔離，iMessage 唯一支援，高 fork 率代表深度參與
 - **OpenAB** — Rust ACP 橋接器，連接 Discord/Slack 到 IDE Agent，K8s 原生部署
+- **LangChain** — 生態系最大的開發框架，標準模型介面 + 大量整合，適合在自家產品加 AI
+- **LangChain + LangGraph** — 可控的 stateful 工作流，human-in-the-loop、可中斷續跑，適合企業多步驟流程
 
 ## AI 選型顧問
 

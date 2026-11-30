@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Agent 選型顧問｜OpenAB · NanoBot · NanoClaw · Hermes</title>
-<meta name="description" content="描述你想怎麼用 AI agent，根據研究文獻推薦最適合的開源 agent：OpenAB、NanoBot、NanoClaw、Hermes Agent。">
+<title>AI Agent 選型顧問｜OpenAB · NanoBot · NanoClaw · Hermes · LangChain · LangGraph</title>
+<meta name="description" content="描述你想怎麼用 AI agent，根據研究文獻推薦最適合的開源 agent 或開發框架：OpenAB、NanoBot、NanoClaw、Hermes Agent、LangChain、LangChain + LangGraph。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -125,8 +125,8 @@ footer a { color: var(--ink-2); }
   <section class="hero">
     <span class="label">根據研究文獻 · AI 輔助判斷</span>
     <h1>告訴我你想怎麼用，<br>我幫你挑<em>那一個</em> agent</h1>
-    <p class="lede">描述你的使用情境：要接哪個通訊軟體、跑在哪裡、在意什麼。AI 會讀過四份個別研究和一份整合報告，推薦最適合的開源 agent，並附上文獻依據。</p>
-    <div class="agents"><span>OpenAB</span><span>NanoBot</span><span>NanoClaw</span><span>Hermes Agent</span></div>
+    <p class="lede">描述你的使用情境：要接哪個通訊軟體、跑在哪裡、在意什麼。AI 會讀過六份個別研究和一份整合報告，從四個現成 agent 和兩種開發框架中推薦最適合的一個，並附上文獻依據。</p>
+    <div class="agents"><span>OpenAB</span><span>NanoBot</span><span>NanoClaw</span><span>Hermes Agent</span><span>LangChain</span><span>LangChain + LangGraph</span></div>
   </section>
 
   <div class="card">
@@ -147,7 +147,7 @@ footer a { color: var(--ink-2); }
 
 <footer>
   <div class="wrap">
-    文獻：<a href="https://github.com/Lewsiafat/ai-agent-research" target="_blank" rel="noopener">Lewsiafat/ai-agent-research</a>（2026-05-16 研究）。推薦由 AI 根據文獻產生，專案發展很快，實際功能請以各專案官方文件為準。
+    文獻：<a href="https://github.com/Lewsiafat/ai-agent-research" target="_blank" rel="noopener">Lewsiafat/ai-agent-research</a>（現成 agent 2026-05-16 研究，LangChain / LangGraph 2026-12-01 研究）。推薦由 AI 根據文獻產生，專案發展很快，實際功能請以各專案官方文件為準。
   </div>
 </footer>
 
@@ -159,6 +159,8 @@ const EXAMPLES = [
   '我在中國的公司，同事都用飛書和釘釘，想做一個能回答內部問題的小助手，預算有限，只有一台小 VPS。',
   '我不會寫程式，想要一個什麼都能做、越用越聰明的個人助理，可以語音對話，也能每天早上自動整理新聞給我。',
   '我是研究生，想研究 agent 的架構，需要一個程式碼精簡、容易讀懂和修改的專案來做實驗。',
+  '我們是新創團隊，要在自家 SaaS 裡做一個能查公司文件回答問題的 AI 客服，之後可能會換不同家的模型。',
+  '公司要做請款審核流程：AI 先讀單據、查預算，金額超過門檻要停下來等主管核准，核准後再繼續寄信通知。',
 ];
 
 // 範例結果：頁面載入時展示用，非即時產生
@@ -180,6 +182,8 @@ const SAMPLE = {
     { agent: 'Hermes Agent', fit: 4, note: '功能最全，也支援 WhatsApp，但隔離不是它的主打' },
     { agent: 'NanoBot', fit: 3, note: '輕量好裝，但強項是中國通訊平台' },
     { agent: 'OpenAB', fit: 1, note: '定位是把 coding CLI 接到 Discord/Slack，不適合個人助理' },
+    { agent: 'LangChain', fit: 1, note: '開發框架，沒有內建 WhatsApp 頻道，要自己寫程式串接' },
+    { agent: 'LangChain + LangGraph', fit: 1, note: '適合打造企業流程，拿來當個人 WhatsApp 助理太重' },
   ],
   citations: [
     { source: 'ai-agent-comparison-v2.md', quote: 'WhatsApp 原生支援 + container 安全隔離' },
@@ -221,7 +225,7 @@ function render(r, scenario, isSample) {
     <h4>為什麼</h4>${list(r.reasons)}
     ${r.cautions.length ? `<h4>要注意</h4>${list(r.cautions, 'warn')}` : ''}
     ${r.clarifying_questions.length ? `<h4>補充這些資訊，結論可能會變</h4>${list(r.clarifying_questions, 'ask')}` : ''}
-    <h4>四個 agent 的適配度</h4>
+    <h4>六個選項的適配度</h4>
     <div class="scores">${scores.map(s => `<div class="score"><span class="name">${esc(s.agent)}</span>${bars(s.fit)}<span class="note">${esc(s.note)}</span></div>`).join('')}</div>
     <h4>文獻依據</h4>
     ${r.citations.map(c => `<div class="cite"><q>${esc(c.quote)}</q><span class="src">${esc(c.source)}</span></div>`).join('')}
@@ -233,7 +237,7 @@ async function submit() {
   if (!scenario) { $('status').textContent = '先描述一下你的使用情境。'; return; }
   $('submit').disabled = true;
   $('status').className = 'status';
-  $('status').textContent = 'AI 正在讀文獻、比較四個 agent，大約需要 20–60 秒……';
+  $('status').textContent = 'AI 正在讀文獻、比較六個選項，大約需要 20–60 秒……';
   try {
     const res = await fetch(`${BASE}/api/recommend`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
