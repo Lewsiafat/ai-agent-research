@@ -262,6 +262,10 @@ $('themeBtn').onclick = () => {
 if (document.documentElement.classList.contains('light')) $('themeBtn').textContent = '深色';
 
 render(SAMPLE, SAMPLE.scenario, true);
+
+fetch(`${BASE}/api/health`).then(r => r.json()).then(h => {
+  if (!h.has_key) $('status').textContent = '線上推薦暫時未開放，目前只能看下方的範例結果。';
+}).catch(() => {});
 </script>
 </body>
 </html>
